@@ -1,0 +1,254 @@
+{
+  "salons": [
+    {
+      "id": "salon_principal",
+      "name": "Administrador Demo",
+      "businessName": "Estúdio Exemplo",
+      "businessType": "Salão & Estética",
+      "slug": "estudio-exemplo",
+      "profession": "Gestão & Atendimento",
+      "phone": "11999990000",
+      "email": "admin@exemplo.com",
+      "address": "Rua Exemplo, 100 - Centro",
+      "city": "São Paulo - SP",
+      "avatarUrl": "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=300&h=300&fit=crop&crop=faces",
+      "bio": "Atendimento personalizado com horários organizados online. Agende em poucos cliques!",
+      "pixKey": "admin@exemplo.com",
+      "primaryColor": "#10b981",
+      "secondaryColor": "#047857",
+      "ownerUserId": "usr_creator"
+    }
+  ],
+  "professionals": [
+    {
+      "id": "prof_principal",
+      "name": "Profissional Demo",
+      "role": "Profissional Responsável",
+      "phone": "11999990000",
+      "email": "profissional@exemplo.com",
+      "avatarUrl": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&h=200&fit=crop&crop=faces",
+      "services": [
+        "*"
+      ],
+      "isActive": true,
+      "color": "#10b981",
+      "bio": "Atendimento personalizado com foco na excelência e bem-estar do cliente.",
+      "salonId": "salon_principal"
+    }
+  ],
+  "businessHours": [
+    {
+      "id": "bh_0",
+      "dayOfWeek": 0,
+      "isOpen": false,
+      "startTime": "09:00",
+      "endTime": "18:00",
+      "hasBreak": false
+    },
+    {
+      "id": "bh_1",
+      "dayOfWeek": 1,
+      "isOpen": true,
+      "startTime": "09:00",
+      "endTime": "18:00",
+      "hasBreak": true,
+      "breakStart": "12:00",
+      "breakEnd": "13:00"
+    },
+    {
+      "id": "bh_2",
+      "dayOfWeek": 2,
+      "isOpen": true,
+      "startTime": "09:00",
+      "endTime": "18:00",
+      "hasBreak": true,
+      "breakStart": "12:00",
+      "breakEnd": "13:00"
+    },
+    {
+      "id": "bh_3",
+      "dayOfWeek": 3,
+      "isOpen": true,
+      "startTime": "09:00",
+      "endTime": "18:00",
+      "hasBreak": true,
+      "breakStart": "12:00",
+      "breakEnd": "13:00"
+    },
+    {
+      "id": "bh_4",
+      "dayOfWeek": 4,
+      "isOpen": true,
+      "startTime": "09:00",
+      "endTime": "18:00",
+      "hasBreak": true,
+      "breakStart": "12:00",
+      "breakEnd": "13:00"
+    },
+    {
+      "id": "bh_5",
+      "dayOfWeek": 5,
+      "isOpen": true,
+      "startTime": "09:00",
+      "endTime": "18:00",
+      "hasBreak": true,
+      "breakStart": "12:00",
+      "breakEnd": "13:00"
+    },
+    {
+      "id": "bh_6",
+      "dayOfWeek": 6,
+      "isOpen": true,
+      "startTime": "09:00",
+      "endTime": "14:00",
+      "hasBreak": false
+    }
+  ],
+  "scheduleBlocks": [],
+  "services": [
+    {
+      "id": "srv_1",
+      "name": "Atendimento Especializado",
+      "description": "Atendimento completo e personalizado com horário reservado e biossegurança.",
+      "durationMinutes": 60,
+      "price": 120,
+      "category": "Geral",
+      "isActive": true,
+      "color": "#10b981",
+      "salonId": "salon_principal"
+    },
+    {
+      "id": "srv_2",
+      "name": "Avaliação & Procedimento",
+      "description": "Avaliação personalizada e definição do plano de atendimento ideal.",
+      "durationMinutes": 30,
+      "price": 80,
+      "category": "Geral",
+      "isActive": true,
+      "color": "#047857",
+      "salonId": "salon_principal"
+    }
+  ],
+  "appointments": [],
+  "transactions": [],
+  "dailyClosings": [],
+  "accounts": [
+    {
+      "id": "usr_creator",
+      "name": "Administrador Demo (Super Admin)",
+      "email": "admin@exemplo.com",
+      "password": "123",
+      "role": "SUPER_ADMIN",
+      "avatarUrl": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=160&h=160&fit=crop&crop=faces",
+      "phone": "11999990000",
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    }
+  ],
+  "subscription": {
+    "status": "ATIVA",
+    "tierName": "Plano AgendaFlown Pro Multi-Salão",
+    "renewsAt": "2026-12-31",
+    "pricing": {
+      "basePrice": 49.9,
+      "includedSalons": 1,
+      "includedProfessionals": 1,
+      "extraSalonPrice": 39.9,
+      "extraProfessionalPrice": 19.9
+    },
+    "paymentMethod": "PIX",
+    "invoices": []
+  },
+  "platformSettings": {
+    "saasName": "AgendaFlown Multi-Salão",
+    "creatorEmail": "admin@exemplo.com",
+    "trialPeriodDays": 14,
+    "trialEnabled": true,
+    "billingCycleDays": 30,
+    "pricing": {
+      "basePrice": 49.9,
+      "includedSalons": 1,
+      "includedProfessionals": 1,
+      "extraSalonPrice": 39.9,
+      "extraProfessionalPrice": 19.9
+    },
+    "vouchers": [
+      {
+        "id": "vch_inaugura",
+        "code": "INAUGURA30",
+        "description": "30% de desconto no 1º mês para novos salões",
+        "discountType": "PERCENTAGE",
+        "discountValue": 30,
+        "maxUses": 100,
+        "usedCount": 0,
+        "validUntil": "2026-12-31",
+        "isActive": true,
+        "createdAt": "2026-01-01T00:00:00.000Z"
+      },
+      {
+        "id": "vch_vip50",
+        "code": "VIP50OFF",
+        "description": "R$ 50,00 de desconto promocional exclusivo",
+        "discountType": "FIXED",
+        "discountValue": 50,
+        "maxUses": 50,
+        "usedCount": 0,
+        "validUntil": "2026-12-31",
+        "isActive": true,
+        "createdAt": "2026-02-01T00:00:00.000Z"
+      },
+      {
+        "id": "vch_gratis",
+        "code": "PROMO100",
+        "description": "100% de isenção na 1ª mensalidade de parceiros selecionados",
+        "discountType": "PERCENTAGE",
+        "discountValue": 100,
+        "maxUses": 20,
+        "usedCount": 0,
+        "validUntil": "2026-12-31",
+        "isActive": true,
+        "createdAt": "2026-03-01T00:00:00.000Z"
+      }
+    ]
+  },
+  "vouchers": [
+    {
+      "id": "vch_inaugura",
+      "code": "INAUGURA30",
+      "description": "30% de desconto no 1º mês para novos salões",
+      "discountType": "PERCENTAGE",
+      "discountValue": 30,
+      "maxUses": 100,
+      "usedCount": 0,
+      "validUntil": "2026-12-31",
+      "isActive": true,
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "vch_vip50",
+      "code": "VIP50OFF",
+      "description": "R$ 50,00 de desconto promocional exclusivo",
+      "discountType": "FIXED",
+      "discountValue": 50,
+      "maxUses": 50,
+      "usedCount": 0,
+      "validUntil": "2026-12-31",
+      "isActive": true,
+      "createdAt": "2026-02-01T00:00:00.000Z"
+    },
+    {
+      "id": "vch_gratis",
+      "code": "PROMO100",
+      "description": "100% de isenção na 1ª mensalidade de parceiros selecionados",
+      "discountType": "PERCENTAGE",
+      "discountValue": 100,
+      "maxUses": 20,
+      "usedCount": 0,
+      "validUntil": "2026-12-31",
+      "isActive": true,
+      "createdAt": "2026-03-01T00:00:00.000Z"
+    }
+  ],
+  "auditLogs": [],
+  "commissionRecords": [],
+  "commissionPayouts": []
+}

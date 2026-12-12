@@ -1,0 +1,6 @@
+{
+  "name": "AgendaFlow",
+  "description": "Sistema de agendamento inteligente para salões, clínicas e barbearias, com cadastro de estabelecimentos, escolha de profissionais da equipe e fluxo de caixa integrado.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

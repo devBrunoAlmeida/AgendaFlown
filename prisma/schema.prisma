@@ -1,0 +1,360 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+  ASSINANTE
+  PROFISSIONAL
+}
+
+enum AppointmentStatus {
+  PENDENTE
+  CONFIRMADO
+  CONCLUIDO
+  CANCELADO
+}
+
+enum PaymentMethod {
+  PIX
+  CREDITO
+  DEBITO
+  DINHEIRO
+}
+
+enum TransactionType {
+  ENTRADA
+  SAIDA
+}
+
+enum TransactionCategory {
+  SERVICO
+  PRODUTO
+  ALUGUEL
+  FORNECEDOR
+  EQUIPAMENTO
+  COMISSAO
+  INSUMOS
+  MARKETING
+  OUTROS
+}
+
+enum CommissionStatus {
+  PENDING
+  PAID
+}
+
+model Salon {
+  id             String   @id
+  name           String
+  businessName   String
+  businessType   String?
+  slug           String
+  profession     String
+  phone          String
+  email          String
+  address        String
+  city           String
+  avatarUrl      String?
+  coverUrl       String?
+  bio            String
+  pixKey         String?
+  primaryColor            String?   @default("#10b981")
+  secondaryColor          String?   @default("#0f766e")
+  ownerUserId             String?
+  evolutionInstanceName   String?
+  whatsappConnected       Boolean   @default(false)
+  whatsappInstanceName    String?   @unique
+  whatsappStatus          String    @default("DISCONNECTED")
+  whatsappPhone           String?
+  whatsappAutoConfirm     Boolean   @default(true)
+  whatsappReminderEnabled Boolean   @default(true)
+  whatsappReminderHours   Int       @default(2)
+  whatsappLastConnectedAt DateTime?
+  whatsappAutomations     Json?
+  createdAt               DateTime  @default(now())
+  updatedAt               DateTime  @updatedAt
+
+  professionals  Professional[]
+  services       Service[]
+  scheduleBlocks ScheduleBlock[]
+  appointments   Appointment[]
+  transactions      Transaction[]
+  dailyClosings     DailyCashClosing[]
+  auditLogs         AuditLog[]
+  commissionRecords CommissionRecord[]
+  commissionPayouts CommissionPayout[]
+
+  @@index([slug])
+  @@index([ownerUserId])
+}
+
+model UserAccount {
+  id             String   @id
+  name           String
+  email          String   @unique
+  password       String
+  role           Role     @default(ASSINANTE)
+  avatarUrl      String?
+  phone          String?
+  professionalId String?
+  salonId        String?
+  createdAt      String
+
+  @@index([salonId])
+  @@index([email])
+}
+
+model Professional {
+  id                    String             @id
+  salonId               String?
+  name                  String
+  role                  String
+  phone                 String?
+  email                 String?
+  avatarUrl             String?
+  bio                   String?
+  services              String[]
+  isActive              Boolean            @default(true)
+  color                 String             @default("#10b981")
+  serviceCommissionRate Float              @default(0)
+  productCommissionRate Float              @default(0)
+
+  salon                 Salon?             @relation(fields: [salonId], references: [id], onDelete: SetNull)
+  commissionRecords     CommissionRecord[]
+  commissionPayouts     CommissionPayout[]
+
+  @@index([salonId])
+  @@index([salonId, isActive])
+}
+
+model Service {
+  id              String  @id
+  salonId         String?
+  name            String
+  description     String  @default("")
+  durationMinutes Int     @default(45)
+  price           Float
+  category        String  @default("Geral")
+  isActive        Boolean @default(true)
+  color           String?
+
+  salon           Salon?  @relation(fields: [salonId], references: [id], onDelete: SetNull)
+
+  @@index([salonId])
+  @@index([salonId, isActive])
+}
+
+model BusinessHour {
+  id         String  @id
+  dayOfWeek  Int
+  isOpen     Boolean @default(true)
+  startTime  String
+  endTime    String
+  hasBreak   Boolean @default(false)
+  breakStart String?
+  breakEnd   String?
+
+  @@index([dayOfWeek])
+}
+
+model ScheduleBlock {
+  id             String  @id
+  salonId        String?
+  professionalId String?
+  title          String
+  date           String
+  startTime      String
+  endTime        String
+  isAllDay       Boolean @default(false)
+  notes          String?
+
+  salon          Salon?  @relation(fields: [salonId], references: [id], onDelete: SetNull)
+
+  @@index([salonId, date])
+  @@index([date])
+}
+
+model Appointment {
+  id               String            @id
+  salonId          String?
+  clientName       String
+  clientPhone      String
+  clientEmail      String?
+  serviceId        String
+  serviceName      String
+  serviceDuration  Int               @default(45)
+  servicePrice     Float             @default(0)
+  professionalId   String?
+  professionalName String?
+  date             String
+  startTime        String
+  endTime          String
+  status           AppointmentStatus @default(PENDENTE)
+  notes            String?
+  lgpdConsent      Boolean?          @default(true)
+  lgpdConsentAt    String?
+  isAnonymized     Boolean?          @default(false)
+  createdAt        String
+  completedAt      String?
+  paymentMethod    PaymentMethod?
+  finalAmount      Float?
+  transactionId      String?
+  reminderSentAt     DateTime?
+  confirmationSentAt DateTime?
+  deletedAt          DateTime?
+  deletedByUserId    String?
+
+  salon            Salon?            @relation(fields: [salonId], references: [id], onDelete: SetNull)
+
+  @@index([salonId, date])
+  @@index([salonId, status])
+  @@index([salonId, professionalId, date, startTime])
+  @@index([deletedAt])
+}
+
+model Transaction {
+  id               String              @id
+  salonId          String?
+  appointmentId    String?
+  professionalId   String?
+  professionalName String?
+  type             TransactionType
+  category         TransactionCategory @default(OUTROS)
+  description      String
+  amount           Float
+  paymentMethod    PaymentMethod?
+  date             String
+  createdAt        String
+  status           String              @default("ATIVO")
+  reversedAt       DateTime?
+  reversedBy       String?
+  reversalReason   String?
+  deletedAt        DateTime?
+  deletedByUserId  String?
+
+  salon            Salon?              @relation(fields: [salonId], references: [id], onDelete: SetNull)
+
+  @@index([salonId, date])
+  @@index([salonId, type])
+  @@index([salonId, status])
+  @@index([deletedAt])
+}
+
+model DailyCashClosing {
+  id                String  @id
+  salonId           String?
+  date              String
+  closedAt          String
+  closedBy          String
+  openingBalance    Float   @default(0)
+  totalInflow       Float   @default(0)
+  totalOutflow      Float   @default(0)
+  netBalance        Float   @default(0)
+  appointmentsCount Int     @default(0)
+  paymentBreakdown  Json
+  cashExpected      Float   @default(0)
+  cashCounted       Float   @default(0)
+  cashDifference    Float   @default(0)
+  notes             String?
+  status            String  @default("FECHADO")
+
+  salon             Salon?  @relation(fields: [salonId], references: [id], onDelete: SetNull)
+
+  @@index([salonId, date])
+}
+
+model DiscountVoucher {
+  id            String  @id
+  code          String  @unique
+  description   String
+  discountType  String
+  discountValue Float
+  maxUses       Int?
+  usedCount     Int     @default(0)
+  validUntil    String?
+  isActive      Boolean @default(true)
+  createdAt     String
+
+  @@index([code])
+}
+
+model PlatformConfig {
+  id               String @id @default("global")
+  trialEnabled     Boolean @default(true)
+  trialPeriodDays  Int     @default(14)
+  billingCycleDays Int     @default(30)
+  pricing          Json
+  subscription     Json
+}
+
+model AuditLog {
+  id        String  @id
+  timestamp String
+  userId    String
+  salonId   String?
+  action    String
+  targetId  String?
+  ip        String?
+  details   String?
+
+  salon     Salon?  @relation(fields: [salonId], references: [id], onDelete: SetNull)
+
+  @@index([salonId, timestamp])
+  @@index([userId])
+  @@index([action])
+}
+
+model CommissionRecord {
+  id               String            @id
+  salonId          String?
+  professionalId   String
+  professionalName String?
+  appointmentId    String?           @unique
+  transactionId    String?
+  serviceAmount    Float             @default(0)
+  productAmount    Float             @default(0)
+  tipAmount        Float             @default(0)
+  commissionAmount Float             @default(0)
+  status           CommissionStatus  @default(PENDING)
+  payoutId         String?
+  date             String
+  description      String?
+  createdAt        String
+
+  salon            Salon?            @relation(fields: [salonId], references: [id], onDelete: SetNull)
+  professional     Professional      @relation(fields: [professionalId], references: [id], onDelete: Cascade)
+  payout           CommissionPayout? @relation(fields: [payoutId], references: [id], onDelete: SetNull)
+
+  @@index([salonId, professionalId, status])
+  @@index([salonId, date])
+  @@index([payoutId])
+}
+
+model CommissionPayout {
+  id               String             @id
+  salonId          String?
+  professionalId   String
+  professionalName String?
+  paidByUserId     String
+  totalAmount      Float
+  paymentMethod    PaymentMethod
+  periodStart      String
+  periodEnd        String
+  transactionId    String?
+  notes            String?
+  createdAt        String
+
+  salon            Salon?             @relation(fields: [salonId], references: [id], onDelete: SetNull)
+  professional     Professional       @relation(fields: [professionalId], references: [id], onDelete: Cascade)
+  records          CommissionRecord[]
+
+  @@index([salonId, professionalId])
+  @@index([salonId, createdAt])
+}

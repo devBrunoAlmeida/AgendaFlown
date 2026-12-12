@@ -1,0 +1,24 @@
+# Dependencies & Build outputs
+node_modules/
+build/
+dist/
+coverage/
+
+# Environment files (never commit real credentials)
+.env
+.env.*
+!.env.example
+
+# Runtime local data (keep only sanitized example)
+data/*.json
+!data/database.example.json
+
+# Logs, OS & temporary files
+*.log
+npm-debug.log*
+logs/
+tmp/
+.cache/
+*.tmp
+*.swp
+.DS_Store
